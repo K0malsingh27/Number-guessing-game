@@ -1,2 +1,29 @@
 # Number-guessing-game
 It is a small game where you have to select number between 1 and 100 and then guessing of a number begin! 
+import java.util.Random;
+import java.util.Scanner;
+public class Main{
+    public static void main(String[]args){
+        Random random =new Random();
+        Scanner sc = new Scanner (System.in);
+        int secretnum = random.nextInt(100)+1;
+        int guess =0;
+        int attempt=0;
+        System.out.println("Guess a number between 1 ans 100");
+        while (guess!=secretnum){
+            System.out.println("Enter your guess :");
+            guess =sc.nextInt();
+            attempt++;
+            if  (guess>secretnum){
+                System.out.println("Too high !");
+            }else if(guess<secretnum){
+                System.out.println("Too low !");
+            }else{
+                System.out.println("Correct ! you did it ,you guessed the right number in " +attempt+" attempts");
+            }
+
+        }
+    }
+
+}
+
